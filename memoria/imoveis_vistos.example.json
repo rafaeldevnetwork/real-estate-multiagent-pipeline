@@ -1,0 +1,46 @@
+{
+ "versao": 1,
+ "imoveis": {
+  "0000000000|zapviva:1000000001": {
+   "chave": "zapviva:1000000001",
+   "perfil": "0000000000",
+   "primeira_vez": "2026-01-01T09:00:00",
+   "vezes_visto": 1,
+   "portal": "VivaReal",
+   "link": "https://www.vivareal.com.br/imovel/exemplo-id-1000000001/",
+   "titulo": "Casa 2 quartos (exemplo ficticio)",
+   "bairro": "<BAIRRO_EXEMPLO>",
+   "aluguel": 1000,
+   "status": "enviado",
+   "motivo": null,
+   "teto_ref": 1500.0,
+   "run_id": "20260101-090000",
+   "ultima_vez": "2026-01-01T09:00:00",
+   "quartos": 2,
+   "endereco": "<BAIRRO_EXEMPLO>, <CIDADE>",
+   "impressao": "000000000000",
+   "distancia_km": 2.0,
+   "tempo_transporte_min": 20,
+   "imobiliaria": "Imobiliaria Exemplo",
+   "nota_seguranca": "N/D"
+  },
+  "0000000000|zapviva:1000000002": {
+   "chave": "zapviva:1000000002",
+   "perfil": "0000000000",
+   "primeira_vez": "2026-01-01T09:00:00",
+   "vezes_visto": 1,
+   "portal": "Zap Imóveis",
+   "link": "https://www.zapimoveis.com.br/imovel/exemplo-id-1000000002/",
+   "titulo": "Casa 2 quartos (exemplo ficticio)",
+   "bairro": "<BAIRRO_EXEMPLO_2>",
+   "aluguel": 1200,
+   "status": "reprovado_logistica",
+   "motivo": "fora_do_raio",
+   "teto_ref": 1500.0,
+   "run_id": "20260101-090000",
+   "ultima_vez": "2026-01-01T09:00:00",
+   "quartos": 2,
+   "impressao": "000000000001"
+  }
+ }
+}
