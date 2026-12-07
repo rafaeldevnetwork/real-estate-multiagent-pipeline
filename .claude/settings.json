@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/.claude/agents/curador-revisor.md)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  }
+}
