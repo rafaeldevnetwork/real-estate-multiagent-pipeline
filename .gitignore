@@ -1,0 +1,63 @@
+# --- Segredos e credenciais -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+id_rsa*
+*.kdbx
+# Cofre local do Postmark (token + remetente); nunca versionar
+Cofre*.txt
+!config/cofre.example.txt
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Artefatos de fabrica / assistentes --------------------------------------
+.factory/
+.claude/settings.local.json
+
+# --- Dados gerados em execucoes reais (nao publicar) --------------------------
+# logs por agente e por execucao
+logs/*
+!logs/.gitkeep
+# PDFs e dados.json dos relatorios
+relatorios/*
+!relatorios/.gitkeep
+# memoria de imoveis vistos (anuncios reais); so o exemplo sintetico e versionado
+memoria/*
+!memoria/.gitkeep
+!memoria/*.example.json
+# curadoria: backups e execucoes datadas
+curadoria/backups/*
+!curadoria/backups/.gitkeep
+curadoria/20[0-9][0-9][0-9][0-9][0-9][0-9]-*/
+curadoria/teste-*/
+# resultado da ultima suite de testes (gerado por `rodar_testes.py --salvar`)
+testes/ultimo_resultado.json
+
+# --- Saidas e caches diversos ---------------------------------------------------
+*.log
+*.pdf
+*.db
+*.sqlite
+*.sqlite3
+*.cache
+*.bak
+*.bak[0-9]*
+*.pcap
+*.sql
+
+# --- Sistema operacional / editores -------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

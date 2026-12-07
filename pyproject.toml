@@ -1,0 +1,21 @@
+# Configuracao de ferramentas de qualidade (nao empacota o projeto; os scripts rodam direto: `python scripts/<nome>.py`).
+# Uso (opcional, instalar a parte): ruff check . ; ruff format --check . ; mypy scripts
+
+[tool.ruff]
+line-length = 130
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",  # linhas longas aceitas em strings de prompt/PDF
+    "UP006", "UP007", "UP035", "UP045",  # alvo py39: manter compatibilidade com anotacoes adiadas
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]  # sys.path.insert antes de importar lista_negra (scripts rodam fora de um pacote)
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = true

@@ -1,0 +1,5 @@
+# Exemplo do arquivo de cofre lido por scripts/enviar_email.py (valores ficticios).
+# Salve uma copia FORA do repositorio e aponte COFRE_POSTMARK para ela.
+# Formato aceito: "chave: valor" ou "chave=valor", uma por linha.
+token: 00000000-0000-0000-0000-000000000000
+from: sender@example.com

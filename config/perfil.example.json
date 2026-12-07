@@ -1,0 +1,12 @@
+{
+  "_comentario": "Exemplo (ficticio) do JSON que o agente `triagem` consolida a cada busca. Nada disto e lido de arquivo: a triagem pergunta ao usuario. Troque os <PLACEHOLDERS> pelos seus dados ao conversar com o agente; nao grave dados pessoais reais no repositorio.",
+  "destino": "<ENDERECO_TRABALHO>, <BAIRRO_ALVO>, <CIDADE>/<UF>",
+  "teto_aluguel": "<ORCAMENTO_MAX>",
+  "teto_total": "sem teto",
+  "tipo_imovel": "casa",
+  "quartos": 2,
+  "vagas": null,
+  "pets": { "possui": true, "animais": [ { "especie": "cachorro", "porte": "pequeno" } ] },
+  "horario_trajeto": { "tipo": "chegada", "hora": "08:00", "dia": "dia útil" },
+  "emails_destino": ["you@example.com"]
+}

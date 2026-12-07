@@ -1,0 +1,4 @@
+# Unica dependencia de terceiros: geracao de PDF (scripts/gerar_pdf.py e scripts/relatorio_periodico.py).
+# Os demais scripts e a suite de testes usam apenas a biblioteca padrao (Python >= 3.9).
+# Sem reportlab, a suite offline (testes/rodar_testes.py) registra AVISO nos testes de PDF em vez de falhar.
+reportlab>=3.6
