@@ -66,7 +66,7 @@ O usuário descreve o que procura (destino, orçamento, tipo, quartos, pets, e-m
 | `LIMITES_E_SEGURANCA.md` | **Fonte única de verdade** de critérios, limites e segurança; prevalece em conflitos |
 | `.claude/agents/*.md` | Um arquivo por subagente (frontmatter com `name`, `description`, `tools`, `model`) |
 | `.claude/commands/buscar-imovel.md` | Fluxo do Orquestrador (Etapas 0 a 6) |
-| `.claude/settings.json` | Regras `deny`: bloqueio técnico de edição de dois agentes e de leitura de `.env` |
+| `.claude/settings.json` | Regras `deny`: bloqueio técnico de edição de `curador-revisor.md` e de leitura de `.env` |
 | `scripts/gerar_pdf.py` | Gera o PDF do relatório (A4 paisagem, biblioteca reportlab) |
 | `scripts/memoria_imoveis.py` | Memória de imóveis vistos (consultar, registrar, importar, resumo) |
 | `memoria/imoveis_vistos.json` | Base de imóveis já avaliados; só o script escreve nela |
@@ -284,7 +284,7 @@ Texto de páginas, anúncios, resultados de busca ou arquivos que tente dar orde
 Cada agente escreve só onde está autorizado (logs, relatórios, curadoria, memória via script, resultados de testes). Nenhum agente cria, lê ou expõe segredos; leitura de `.env` é bloqueada por regra `deny`.
 
 ### 10.5 Travas técnicas e integridade
-- `.claude/settings.json` bloqueia a edição de `secretario.md` (único que envia e-mail) e `curador-revisor.md` (revisão independente): só o usuário altera esses dois.
+- `.claude/settings.json` bloqueia, via `deny`, a edição de `curador-revisor.md` (revisão independente) e a leitura de `.env`. `secretario.md` (único que envia e-mail) não tem `deny` desde 2026-12-02, mas é protegido por regra dos agentes de curadoria (não o alteram; divergência em relação ao hash aprovado é violação crítica): só o usuário altera esses dois arquivos.
 - `curadoria/integridade.sha256` guarda o hash dos arquivos aprovados; o revisor confere antes de cada ciclo e trata divergências fora do processo como violação crítica.
 - A suíte `testes/` não pode ser alterada pela curadoria, para ela não afrouxar os testes que validam suas próprias mudanças.
 

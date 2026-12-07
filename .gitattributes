@@ -1,4 +1,5 @@
-# Normaliza fins de linha dos scripts (misturavam CRLF e LF). Os prompts em Markdown nao sao tocados.
-* text=auto
+# Fins de linha LF em qualquer checkout: curadoria/integridade.sha256 guarda SHA-256 dos bytes
+# brutos dos arquivos monitorados, entao CRLF (autocrlf no Windows) invalidaria os hashes.
+* text=auto eol=lf
 *.py text eol=lf
 *.sh text eol=lf

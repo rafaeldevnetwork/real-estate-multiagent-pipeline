@@ -153,8 +153,6 @@ As regras completas estão em `LIMITES_E_SEGURANCA.md` (fonte única, prevalece 
 - **Curadoria com trava.** A curadoria altera agentes, comando, scripts e documentos sob as seguintes condições: backup prévio em `curadoria/backups/`; registro em `curadoria/CHANGELOG.md`; revisão por `curador-revisor`, que reverte violações; limite de 10 alterações e 6 arquivos por ciclo; hashes de `curadoria/integridade.sha256` conferidos. Não altera `testes/`, nem a autorização de envio, nem os critérios numéricos (raio, linhas, sites, teto), que mudam só por pedido do usuário. Edição do `curador-revisor.md` é bloqueada por regra `deny` em `.claude/settings.json`.
 - **Testador.** Valida mudanças offline antes e depois de aplicá-las, sem tocar arquivos reais e sem enviar e-mail.
 
-<!-- TODO: confirmar se a regra deny de .claude/settings.json também cobre secretario.md. Hoje o arquivo só bloqueia curador-revisor.md; LIMITES_E_SEGURANCA.md e DOCUMENTACAO_ARQUITETURA.md citam também secretario.md. -->
-
 ## Stack
 
 - **Claude Code**: subagentes (`.claude/agents/`), comando (`.claude/commands/`), permissões (`.claude/settings.json`). <!-- TODO: confirmar versão mínima do Claude Code -->
@@ -232,13 +230,11 @@ Formato aceito: `chave: valor` ou `chave=valor`, uma por linha. Se o arquivo nã
 ### 1. Instalação
 
 ```powershell
-git clone <URL_DO_REPOSITORIO>
-cd agentes-para-busca-e-selecao-de-imoveis-para-alugar
+git clone https://github.com/rafaeldevnetwork/real-estate-multiagent-pipeline
+cd real-estate-multiagent-pipeline
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-
-<!-- TODO: confirmar URL do repositório publicado -->
 
 ### 2. Testes offline (sem rede, sem navegador, sem e-mail)
 
@@ -249,10 +245,10 @@ python -m venv .venv
 Saída esperada (validada na QA):
 
 ```text
-Resumo: 130 ok, 4 avisos, 0 falhas
+Resumo: 131 ok, 3 avisos, 0 falhas
 ```
 
-Os 4 avisos são conhecidos: 1 de integridade (hashes de `curadoria/integridade.sha256` desatualizados) e 3 de tamanho de prompt (`cacador`, `buscar-imovel` e `LIMITES_E_SEGURANCA.md`). Avisos não derrubam a suíte; falha devolve código de saída 1.
+Os 3 avisos são conhecidos e de tamanho de prompt (`cacador`, `buscar-imovel` e `LIMITES_E_SEGURANCA.md`). Os hashes de `curadoria/integridade.sha256` batem (grupo `integridade` 1/1 ok). Avisos não derrubam a suíte; falha devolve código de saída 1.
 
 ### 3. Busca no Claude Code
 
@@ -333,6 +329,7 @@ Atenção: sem `--dry-run`, `enviar_email.py` envia e-mail de verdade pela API d
 ├── LIMITES_E_SEGURANCA.md       # critérios, limites, segurança e lista negra (fonte única)
 ├── DOCUMENTACAO_ARQUITETURA.md  # documentação técnica interna
 ├── .env.example
+├── LICENSE                      # MIT
 ├── requirements.txt             # reportlab
 └── pyproject.toml               # configuração de ruff e mypy
 ```
@@ -344,7 +341,7 @@ Pastas geradas localmente (`logs/`, `relatorios/`, `memoria/` com os dados reais
 ## Limitações e Ressalvas
 
 - **Dependência de terceiros:** os agentes dependem do Claude Code, do Chrome e de sites de terceiros. Bloqueios (Cloudflare, verificação, 403) e mudanças de layout podem reduzir ou interromper a coleta. Não há garantia de disponibilidade de anúncios.
-- **Integridade:** `curadoria/integridade.sha256` está desatualizado nesta cópia publicada; a suíte mostra aviso (não falha) até que o hash seja regenerado.
+- **Integridade:** `curadoria/integridade.sha256` guarda o SHA-256 dos bytes brutos dos arquivos monitorados; por isso o `.gitattributes` força LF em qualquer checkout. Editou um arquivo monitorado? Regenere o hash, senão a suíte avisa.
 - **Tamanho de prompt:** a suíte avisa sobre três arquivos grandes (`cacador`, `buscar-imovel`, `LIMITES_E_SEGURANCA.md`).
 - **Linters não executados:** `ruff`, `mypy`, `flake8` e `black` não estavam instalados na validação. `pyproject.toml` não foi validado por execução.
 - **Cobertura de testes:** `relatorio_periodico.py` tem pouca cobertura pela suíte; foi exercitado com dados sintéticos. A suíte não reproduz uma busca real contra sites.
@@ -363,6 +360,4 @@ Pastas geradas localmente (`logs/`, `relatorios/`, `memoria/` com os dados reais
 
 ## Licença
 
-<!-- TODO: definir licença -->
-
-Licença ainda não definida.
+Distribuído sob a licença MIT. Veja o arquivo [`LICENSE`](LICENSE).
